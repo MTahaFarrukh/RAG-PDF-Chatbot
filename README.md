@@ -32,6 +32,19 @@ streamlit run app.py
    uploaded, and each reply is tagged with which source document(s) it drew from.
 4. "Clear archive" wipes the vectorstore and chat history to start fresh.
 
+## Project files
+
+- `app.py` — the Streamlit UI (upload PDFs, chat with them). This is the
+  recommended way to use the project; it already contains the ingestion and
+  retrieval logic from the two scripts below, combined.
+- `create_database.py` — original standalone script that builds a persisted
+  Chroma store on disk (`chroma-db/`) from a single hardcoded PDF path.
+- `main.py` — original standalone CLI chat loop that queries that persisted
+  store.
+
+You don't need to run `create_database.py` / `main.py` to use `app.py` — they're
+kept here as the original CLI version of the pipeline.
+
 ## Notes
 
 - The vectorstore is in-memory and per-session (it resets when the Streamlit
